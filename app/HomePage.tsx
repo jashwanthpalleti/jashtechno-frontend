@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 
 const PotCanvas = dynamic(() => import("./components/PotCanvas"), { ssr: false });
+
+const PROPFLOW_VIDEO_ID = "8PYxVx3SHuQ";
 
 type WorldKey = "property" | "health" | "sales" | "ops" | "custom";
 
@@ -18,7 +21,7 @@ const WORLDS: Record<
     build:
       "A tool that reads each document, pulls the amount, due date, and account, flags anything it isn't sure about for a quick human review, and files it in the right place automatically.",
     proof:
-      "This is PropFlow. It has run in daily production for over a year across a New Jersey portfolio of 300+ properties, shipped solo across 70+ versions.",
+      "This is PropFlow, in daily production at ValueRem for over a year, across a New Jersey portfolio of 300+ properties, shipped solo across 70+ versions.",
     tags: ["OCR + AI", "Confidence review", "Audit trail", "Built solo"],
   },
   health: {
@@ -73,10 +76,17 @@ const STEPS = [
 ];
 
 const NAV = [
-  { id: "menu", label: "The menu" },
+  { id: "menu", label: "What we build" },
   { id: "worlds", label: "For your world" },
-  { id: "kitchen", label: "How we cook" },
+  { id: "kitchen", label: "Process" },
   { id: "work", label: "Work" },
+];
+
+const PASS: { name: string; kind: string; desc: string; href?: string }[] = [
+  { name: "CareAccess IQ", kind: "Healthcare AI", desc: "Source-cited answers searched over your own documents, not guesses." },
+  { name: "Insight360", kind: "Realtime ops", desc: "A live dashboard pulling scattered numbers into one view, over WebSockets." },
+  { name: "CalorieLoop", kind: "Mobile", desc: "A consumer app that turns tracking into a few taps. React Native and FastAPI." },
+  { name: "3D Coffee Shop", kind: "3D web", desc: "A navigable 3D storefront in Three.js and Blender. A brand as an experience.", href: "/coffee-shop" },
 ];
 
 export default function HomePage() {
@@ -85,6 +95,7 @@ export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [videoOn, setVideoOn] = useState(false);
   const year = useRef(new Date().getFullYear());
 
   useEffect(() => {
@@ -120,7 +131,7 @@ export default function HomePage() {
         <div className="nav-inner">
           <button className="wordmark" onClick={() => go("top")}>
             <b>JashTechno</b>
-            <span>software kitchen</span>
+            <span>software studio</span>
           </button>
           <div className={`nav-menu${menuOpen ? " open" : ""}`}>
             {NAV.map((n) => (
@@ -128,6 +139,9 @@ export default function HomePage() {
                 {n.label}
               </button>
             ))}
+            <Link className="navlink" href="/coffee-shop" onClick={() => setMenuOpen(false)}>
+              3D demo
+            </Link>
             <button className="nav-btn" onClick={() => go("contact")}>
               Start a project
             </button>
@@ -147,23 +161,23 @@ export default function HomePage() {
       <header className="hero" id="top">
         <div className="wrap">
           <span className="label">
-            <span className="pin" />Software, cooked to order · New Jersey
+            <span className="pin" />Independent software studio · New Jersey
           </span>
           <h1>
-            We don't hand you a website. We cook the{" "}
+            Most studios stop at a website. We build the{" "}
             <span className="hl">software your business runs on.</span>
           </h1>
           <p className="lede">
-            From AI tools that read your invoices to voice agents that call your leads, we start with
-            what you actually need, gather the right ingredients, and build it step by step with you in
-            the room. Web, mobile, AI, automation, whatever's on the menu.
+            From AI tools that read your invoices to voice agents that call your leads, we research how
+            your business works, then build and ship the exact system it needs. Web, mobile, AI,
+            automation, whatever the job takes.
           </p>
           <div className="hero-cta">
             <button className="btn-ink" onClick={() => go("contact")}>
               Start a project <span className="arr">&rarr;</span>
             </button>
-            <button className="link-quiet" onClick={() => go("menu")}>
-              See the menu
+            <button className="link-quiet" onClick={() => go("work")}>
+              See our work
             </button>
           </div>
           <div className="ops">
@@ -171,28 +185,31 @@ export default function HomePage() {
               <div className="cell"><div className="k">Status</div><div className="v"><em>In production</em> today</div></div>
               <div className="cell"><div className="k">Shipped solo</div><div className="v">70+ releases</div></div>
               <div className="cell"><div className="k">Running daily</div><div className="v">12+ months</div></div>
-              <div className="cell"><div className="k">Cooked for</div><div className="v">Property · Health · Ops</div></div>
+              <div className="cell"><div className="k">Built for</div><div className="v">Property · Health · Ops</div></div>
             </div>
           </div>
+          <p className="proof-line">
+            In daily production at <b>ValueRem</b>, a New Jersey property management company running 300+ properties.
+          </p>
         </div>
       </header>
 
-      {/* THE MENU */}
+      {/* WHAT WE BUILD */}
       <section id="menu">
         <div className="wrap">
           <div className="sec-top">
-            <span className="label">The menu</span>
-            <h2>Most shops cook one dish. We run a full kitchen.</h2>
+            <span className="label">What we build</span>
+            <h2>One studio. The whole stack of your business.</h2>
             <p>From the front desk to the back office, here's everything we can make for your business.</p>
           </div>
           <div className="menu">
             {[
               ["SaaS platforms", "in production / Insight360", "Web apps your team and customers live in every day. Accounts, dashboards, billing, the whole product."],
-              ["AI document & billing automation", "house specialty / PropFlow", "Software that reads, sorts, and files your paperwork, with a human check where the money matters."],
+              ["AI document & billing automation", "in production / PropFlow", "Software that reads, sorts, and files your paperwork, with a human check where the money matters."],
               ["Voice AI calling agents", "in production / Friday Rent", "Agents that place real phone calls, qualify leads, and book the slot straight onto your calendar."],
-              ["Internal tools, wikis & knowledge bases", "cooked to order", "Scattered documents and tribal knowledge, turned into one searchable place your team trusts."],
+              ["Internal tools, wikis & knowledge bases", "built to order", "Scattered documents and tribal knowledge, turned into one searchable place your team trusts."],
               ["Mobile apps", "in production / CalorieLoop", "iOS and Android apps that ship. From the first idea to the store, built to feel fast and native."],
-              ["Websites & 3D experiences", "the appetizer, not the meal", "Fast, modern sites, plus immersive 3D when you want to stand out."],
+              ["Websites & 3D experiences", "the floor, not the ceiling", "Fast, modern sites, plus immersive 3D when you want to stand out."],
             ].map(([name, tag, desc]) => (
               <div className="mitem" key={name}>
                 <div className="mhead">
@@ -211,8 +228,8 @@ export default function HomePage() {
       <section id="worlds" className="alt">
         <div className="wrap">
           <div className="sec-top">
-            <span className="label">Cooking for your world</span>
-            <h2>Tell us your industry. See what we'd make you.</h2>
+            <span className="label">Built for your world</span>
+            <h2>Tell us your industry. See what we'd build.</h2>
             <p>
               Every business thinks its problem is too specific to automate. It usually is, right up
               until someone researches it properly. Here is what that looks like in a few worlds we know.
@@ -246,7 +263,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* THE KITCHEN */}
+      {/* PROCESS (the one cooking touch) */}
       <section id="kitchen">
         <div className="wrap">
           <div className="sec-top">
@@ -289,13 +306,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FROM OUR KITCHEN */}
+      {/* SELECTED WORK */}
       <section id="work" className="alt">
         <div className="wrap">
           <div className="sec-top">
-            <span className="label">From our kitchen</span>
-            <h2>Dishes we've already served.</h2>
-            <p>Not mockups. Software that businesses depend on to get through the day. Two we can talk about in detail, and a few more on the pass.</p>
+            <span className="label">Selected work</span>
+            <h2>Software running in the real world.</h2>
+            <p>Not mockups. Software that businesses depend on to get through the day. Two we can talk about in detail, and a few more below.</p>
           </div>
           <div className="cases">
             <div className="case">
@@ -303,15 +320,40 @@ export default function HomePage() {
                 <span className="ctag">AI document automation</span>
                 <h3>PropFlow</h3>
                 <p>
-                  A property manager was drowning in utility bills, HOA notices, and tax docs across
-                  hundreds of properties, all keyed in by hand. PropFlow reads each document, pulls the
-                  amount, date, and account, flags anything it isn't sure about for a quick human review,
-                  and files it. Built solo, shipped in versions, running every day.
+                  ValueRem, a New Jersey property management company, was drowning in utility bills, HOA
+                  notices, and tax docs across 300+ properties, all keyed in by hand. PropFlow reads each
+                  document, pulls the amount, date, and account, flags anything it isn't sure about for a
+                  quick human review, and files it. Built solo, shipped in versions, running every day.
                 </p>
                 <div className="log"><span>v1</span><span className="seg" /><span>v70+ · 12+ months in daily production</span></div>
+
+                <div className="case-video">
+                  {videoOn ? (
+                    <iframe
+                      className="cv-frame"
+                      src={`https://www.youtube-nocookie.com/embed/${PROPFLOW_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
+                      title="PropFlow demo"
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <button className="cv-facade" onClick={() => setVideoOn(true)} aria-label="Play the PropFlow demo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://img.youtube.com/vi/${PROPFLOW_VIDEO_ID}/hqdefault.jpg`}
+                        alt="PropFlow demo preview"
+                        loading="lazy"
+                      />
+                      <span className="cv-play" aria-hidden="true">▶</span>
+                      <span className="cv-label">Watch the 90-second PropFlow demo</span>
+                    </button>
+                  )}
+                </div>
               </div>
               <div className="spec">
-                <div className="scap">Recipe</div>
+                <div className="scap">Spec</div>
                 <div className="sr"><div className="sk">Scale</div><div className="sv"><b>300+</b>&nbsp;properties</div></div>
                 <div className="sr"><div className="sk">Stack</div><div className="sv">Python · FastAPI · pgvector</div></div>
                 <div className="sr"><div className="sk">Reads</div><div className="sv">OCR + AI extraction</div></div>
@@ -331,7 +373,7 @@ export default function HomePage() {
                 <div className="log"><span>email in</span><span className="seg" /><span>booked call out</span></div>
               </div>
               <div className="spec">
-                <div className="scap">Recipe</div>
+                <div className="scap">Spec</div>
                 <div className="sr"><div className="sk">Pipeline</div><div className="sv"><b>9</b>&nbsp;live stages</div></div>
                 <div className="sr"><div className="sk">Voice</div><div className="sv">Vapi + Twilio</div></div>
                 <div className="sr"><div className="sk">Brain</div><div className="sv">2x LLM extraction</div></div>
@@ -340,19 +382,19 @@ export default function HomePage() {
             </div>
           </div>
           <div className="pass">
-            <div className="pass-cap">Also on the pass</div>
+            <div className="pass-cap">Also shipped</div>
             <div className="pass-grid">
-              {[
-                ["CareAccess IQ", "Healthcare AI", "Source-cited answers searched over your own documents, not guesses."],
-                ["Insight360", "Realtime ops", "A live dashboard pulling scattered numbers into one view, over WebSockets."],
-                ["CalorieLoop", "Mobile", "A consumer app that turns tracking into a few taps. React Native and FastAPI."],
-                ["3D Coffee Shop", "3D web", "A navigable 3D storefront in Three.js and Blender. A brand as an experience."],
-              ].map(([n, k, d]) => (
-                <div className="prow" key={n}>
-                  <div className="pn">{n}</div>
+              {PASS.map((item) => (
+                <div className="prow" key={item.name}>
+                  <div className="pn">{item.name}</div>
                   <div>
-                    <div className="pk">{k}</div>
-                    <div className="pd">{d}</div>
+                    <div className="pk">{item.kind}</div>
+                    <div className="pd">{item.desc}</div>
+                    {item.href ? (
+                      <Link className="plink" href={item.href}>
+                        Open the live 3D demo &rarr;
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               ))}
@@ -361,19 +403,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WAYS TO ORDER */}
+      {/* WAYS TO WORK */}
       <section id="ways">
         <div className="wrap">
           <div className="sec-top">
-            <span className="label">Ways to order</span>
+            <span className="label">Ways to work</span>
             <h2>Three ways to start.</h2>
-            <p>Pick the one that fits where you are. We'll tell you honestly if a smaller first plate makes more sense.</p>
+            <p>Pick the one that fits where you are. We'll tell you honestly if a smaller first step makes more sense.</p>
           </div>
           <div className="ways">
             {[
-              ["Build a product", "The full menu", "You have an idea for a platform, app, or tool that doesn't exist yet. We research it, scope it, and cook it into something real and shippable."],
-              ["Automate a workflow", "A single dish", "One painful process eats your team's hours: documents, calls, data entry, reporting. We build the piece that takes it off their plate."],
-              ["Ongoing build partner", "A standing reservation", "You need steady building over months, not a one-off. We act as your product and engineering team, shipping and supporting as you grow."],
+              ["Build a product", "New, from scratch", "You have an idea for a platform, app, or tool that doesn't exist yet. We research it, scope it, and build it into something real and shippable."],
+              ["Automate a workflow", "On top of what you have", "One painful process eats your team's hours: documents, calls, data entry, reporting. We build the piece that takes it off their plate."],
+              ["Ongoing build partner", "Your product team", "You need steady building over months, not a one-off. We act as your product and engineering team, shipping and supporting as you grow."],
             ].map(([n, f, d]) => (
               <div className="way" key={n}>
                 <div className="wn">{n}</div>
@@ -388,8 +430,8 @@ export default function HomePage() {
       {/* CONTACT */}
       <section id="contact" className="contact">
         <div className="wrap">
-          <span className="label">Pull up a chair</span>
-          <h2>Tell us what you're hungry to build.</h2>
+          <span className="label">Start here</span>
+          <h2>Tell us what your business needs.</h2>
           <p>
             Whatever it is, a platform, an app, a tool no one else will build, we'll research it and
             figure out how. Start with one short conversation.
@@ -412,14 +454,15 @@ export default function HomePage() {
           <div>
             <button className="wordmark" onClick={() => go("top")}>
               <b>JashTechno</b>
-              <span>software kitchen</span>
+              <span>software studio</span>
             </button>
-            <p className="ftag">Software, cooked to order for businesses told their problem was too niche to build.</p>
+            <p className="ftag">Software for businesses told their problem was too niche to build.</p>
           </div>
           <div className="foot-links">
             {NAV.map((n) => (
               <button key={n.id} onClick={() => go(n.id)}>{n.label}</button>
             ))}
+            <Link href="/coffee-shop">3D demo</Link>
             <button onClick={() => go("contact")}>Contact</button>
           </div>
           <small>
@@ -492,6 +535,8 @@ export default function HomePage() {
         .jt .ops-row .cell .k { font-family: var(--mono); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
         .jt .ops-row .cell .v { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem,2.2vw,1.45rem); margin-top: 7px; letter-spacing: -.01em; }
         .jt .ops-row .cell .v em { font-style: normal; color: var(--cobalt); }
+        .jt .proof-line { margin-top: 22px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; color: var(--muted); max-width: 60ch; line-height: 1.7; }
+        .jt .proof-line b { color: var(--cobalt); font-weight: 600; }
 
         .jt section { padding: clamp(64px,10vw,96px) 0; position: relative; }
         .jt .sec-top { max-width: 680px; margin-bottom: clamp(34px,5vw,46px); }
@@ -557,6 +602,15 @@ export default function HomePage() {
         .jt .spec .sv b { color: var(--cobalt); font-weight: 600; }
         .jt .log { margin-top: 18px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .jt .log .seg { flex: 1; min-width: 70px; height: 6px; background: linear-gradient(90deg,var(--line-strong),var(--cobalt-bright)); border-radius: 3px; }
+
+        .jt .case-video { margin-top: 22px; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; background: #0b1b34; }
+        .jt .cv-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+        .jt .cv-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; display: block; }
+        .jt .cv-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .jt .cv-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; border-radius: 50%; background: rgba(30,80,160,.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; padding-left: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .15s, background .2s; }
+        .jt .cv-facade:hover .cv-play { transform: translate(-50%,-50%) scale(1.06); background: var(--cobalt); }
+        .jt .cv-label { position: absolute; bottom: 12px; left: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .03em; color: #fff; background: rgba(11,27,52,.72); padding: 6px 10px; border-radius: 4px; }
+
         .jt .pass { margin-top: 30px; border-top: 2px solid var(--cobalt); }
         .jt .pass-cap { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 14px 0 4px; }
         .jt .pass-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 clamp(24px,4vw,48px); }
@@ -564,6 +618,8 @@ export default function HomePage() {
         .jt .prow .pn { font-family: var(--display); font-weight: 600; font-size: 1.08rem; }
         .jt .prow .pk { font-family: var(--mono); font-size: 10.5px; color: var(--cobalt); text-transform: uppercase; letter-spacing: .06em; }
         .jt .prow .pd { color: var(--muted); font-size: .93rem; margin-top: 2px; }
+        .jt .plink { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--cobalt); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid transparent; transition: border-color .2s; }
+        .jt .plink:hover { border-color: var(--cobalt); }
 
         .jt .ways { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
         .jt .way { background: var(--card); border: 1px solid var(--line-strong); padding: clamp(24px,3vw,28px); display: flex; flex-direction: column; border-radius: 4px; transition: transform .18s, border-color .18s; }
@@ -588,9 +644,9 @@ export default function HomePage() {
         .jt .foot .wordmark b { color: #fff; }
         .jt .foot .wordmark span { color: rgba(255,255,255,.5); }
         .jt .foot .ftag { font-size: 14px; max-width: 34ch; margin-top: 12px; }
-        .jt .foot-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
-        .jt .foot-links button { color: rgba(255,255,255,.6); }
-        .jt .foot-links button:hover { color: #fff; }
+        .jt .foot-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; align-items: center; }
+        .jt .foot-links button, .jt .foot-links a { color: rgba(255,255,255,.6); }
+        .jt .foot-links button:hover, .jt .foot-links a:hover { color: #fff; }
         .jt .foot small { font-family: var(--mono); font-size: 12px; width: 100%; border-top: 1px solid rgba(255,255,255,.12); padding-top: 16px; margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: rgba(255,255,255,.5); }
 
         @media (max-width: 1024px) {
