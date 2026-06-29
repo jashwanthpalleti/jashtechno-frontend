@@ -3,16 +3,32 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 
 // ⬇️ Adjust this import to match your project
-// Common paths/names: "@/components/Navbar" or "@/components/NavBar"
-// Update the import path below to match the correct relative path and filename (case-sensitive)
 import Navbar from "./components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Jash Techno",
-  description: "Web design & growth studio",
+  metadataBase: new URL("https://jashtechno.com"),
+  title: "JashTechno — Software, cooked to order",
+  description:
+    "Independent software studio in New Jersey. We research how your business works, then build the software it runs on: AI document tools, voice agents, SaaS platforms, mobile apps, and internal systems.",
+  keywords: [
+    "software studio New Jersey",
+    "AI document automation",
+    "voice AI agent developer",
+    "custom SaaS development",
+    "PropTech software",
+  ],
+  openGraph: {
+    title: "JashTechno — Software, cooked to order",
+    description:
+      "We build the software your business runs on. AI document tools, voice agents, SaaS, mobile, and internal systems.",
+    url: "https://jashtechno.com",
+    siteName: "JashTechno",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "JashTechno — Software, cooked to order" },
 };
 
-// app/layout.tsx
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -23,4 +39,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-
