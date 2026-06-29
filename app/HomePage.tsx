@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
-const PotCanvas = dynamic(() => import("\components\PotCanvas"), { ssr: false });
+const PotCanvas = dynamic(() => import("./components/PotCanvas"), { ssr: false });
 
 type WorldKey = "property" | "health" | "sales" | "ops" | "custom";
 
