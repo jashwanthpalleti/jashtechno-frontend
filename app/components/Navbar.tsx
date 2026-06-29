@@ -12,7 +12,7 @@ export default function Navbar() {
   const router = useRouter();
 
   // Hide navbar on portfolio page
-  if (pathname === "/works/portfolio") return null;
+  if (pathname === "/portfolio") return null;
 
   const links = [
     { label: "Home", href: "/" },
