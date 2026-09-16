@@ -11,8 +11,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // Hide navbar on portfolio page
-  if (pathname === "/portfolio") return null;
+  // Hide navbar on pages that have their own built-in nav
+  const hideNavOn = ["/works/portfolio", "/"];
+  if (hideNavOn.includes(pathname)) return null;
 
   const links = [
     { label: "Home", href: "/" },
@@ -20,7 +21,6 @@ export default function Navbar() {
     { label: "About Us", href: "/about" },
   ];
 
-  // ...rest of your file is unchanged
   // Force route to /contact to avoid any stray rewrites
   const goContact = (e?: React.MouseEvent) => {
     e?.preventDefault();
@@ -89,7 +89,7 @@ export default function Navbar() {
             transition={{ type: "tween", duration: 0.25 }}
             className="overflow-hidden md:hidden"
           >
-            <div className="space-y-1 border-top border-white/10 bg-sky-800 px-4 pb-4 pt-2">
+            <div className="space-y-1 border-t border-white/10 bg-sky-800 px-4 pb-4 pt-2">
               {links.map((l) => {
                 const active = pathname === l.href;
                 return (
